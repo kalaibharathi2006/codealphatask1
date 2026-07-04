@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TechNova – Shop the finest tech gadgets, electronics and accessories with blazing-fast delivery." />
+  <title>TechNova | Premium E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NOTIFICATION TOAST ===== -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ===== NAV ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <span class="logo-icon">⚡</span>TechNova
+    </a>
+    <div class="nav-center">
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Search products…" autocomplete="off" />
+        <button class="search-btn" onclick="handleSearch()" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="cart-btn" onclick="openCart()" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cart-count">0</span>
+      </button>
+      <div class="user-menu" id="user-menu">
+        <button class="nav-icon-btn" id="auth-btn" onclick="toggleUserMenu()" aria-label="User Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="auth-label">Login</span>
+        </button>
+        <div class="user-dropdown hidden" id="user-dropdown">
+          <div class="user-info hidden" id="user-info-panel">
+            <div class="user-avatar" id="user-avatar-letter">U</div>
+            <span id="user-greeting">Hello!</span>
+          </div>
+          <hr class="dropdown-divider" />
+          <button onclick="showPage('orders')">My Orders</button>
+          <button onclick="handleLogout()" id="logout-btn" class="hidden">Logout</button>
+          <button onclick="openAuthModal('login')" id="login-btn">Login</button>
+          <button onclick="openAuthModal('register')" id="register-btn">Register</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGES ===== -->
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🔥 New Arrivals</div>
+        <h1>The Future of<br /><span class="gradient-text">Tech Shopping</span></h1>
+        <p>Premium gadgets, extraordinary deals. Curated for those who demand the best.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('orders')">My Orders</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>10K+</strong><span>Products</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>50K+</strong><span>Customers</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&w=600&q=80" class="hero-img" alt="Premium Tech Gadgets" />
+        <div class="hero-img-glow"></div>
+      </div>
+    </section>
+
+    <!-- Category Bar -->
+    <section class="category-bar container">
+      <button class="category-chip active" data-cat="all" onclick="filterProducts('all', this)">All</button>
+      <button class="category-chip" data-cat="audio" onclick="filterProducts('audio', this)">🎧 Audio</button>
+      <button class="category-chip" data-cat="peripherals" onclick="filterProducts('peripherals', this)">⌨️ Peripherals</button>
+      <button class="category-chip" data-cat="wearables" onclick="filterProducts('wearables', this)">⌚ Wearables</button>
+      <button class="category-chip" data-cat="cameras" onclick="filterProducts('cameras', this)">📷 Cameras</button>
+      <button class="category-chip" data-cat="storage" onclick="filterProducts('storage', this)">💾 Storage</button>
+      <button class="category-chip" data-cat="gaming" onclick="filterProducts('gaming', this)">🎮 Gaming</button>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products-section" class="container products-section">
+      <div class="section-header">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="sort-wrap">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select" class="sort-select" onchange="handleSort(this.value)">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="product-list" class="products-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- Features strip -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <div class="feature-item"><span>🚀</span><div><strong>Free Shipping</strong><p>On orders over $50</p></div></div>
+        <div class="feature-item"><span>🔒</span><div><strong>Secure Payments</strong><p>256-bit SSL encryption</p></div></div>
+        <div class="feature-item"><span>↩️</span><div><strong>Easy Returns</strong><p>30-day return policy</p></div></div>
+        <div class="feature-item"><span>🎧</span><div><strong>24/7 Support</strong><p>Chat with our team</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-product" class="page">
+    <div class="container product-detail-wrap">
+      <button class="btn btn-ghost btn-sm back-btn" onclick="showPage('home')">← Back to Store</button>
+      <div id="product-detail-content" class="product-detail"></div>
+    </div>
+  </div>
+
+  <!-- ORDERS PAGE -->
+  <div id="page-orders" class="page">
+    <div class="container">
+      <h2 class="section-title">My Orders</h2>
+      <div id="orders-content" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="complementary" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2>Shopping Cart <span class="cart-header-count" id="cart-header-count">(0)</span></h2>
+      <button class="close-icon-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+        <div class="cart-summary-row"><span>Shipping</span><span class="text-green">Free</span></div>
+        <div class="cart-summary-row total"><span>Total</span><span id="cart-total-price">$0.00</span></div>
+      </div>
+      <button class="btn btn-primary full-width" id="checkout-btn" onclick="handleCheckout()">Proceed to Checkout</button>
+      <button class="btn btn-ghost full-width mt-sm" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div id="auth-modal" class="modal-overlay" onclick="closeAuthModal(event)">
+    <div class="modal-box" id="auth-modal-box">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">✕</button>
+      <div class="modal-brand">
+        <span class="logo-icon">⚡</span>
+        <span>TechNova</span>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="Enter your username" required autocomplete="username" />
+        </div>
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('login-password', this)">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width" id="login-submit-btn">Sign In</button>
+        <p class="auth-error" id="login-error"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="input-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="input-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="Choose a username" required autocomplete="username" />
+        </div>
+        <div class="input-group">
+          <label for="reg-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="reg-password" placeholder="Minimum 6 characters" required autocomplete="new-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('reg-password', this)">👁</button>
+          </div>
+        </div>
+        <div class="password-strength" id="pw-strength">
+          <div class="strength-bar" id="strength-bar"></div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width" id="register-submit-btn">Create Account</button>
+        <p class="auth-error" id="reg-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT QUICK-VIEW MODAL ===== -->
+  <div id="quickview-modal" class="modal-overlay" onclick="closeQuickView(event)">
+    <div class="modal-box modal-wide" id="quickview-box">
+      <button class="modal-close" onclick="closeQuickView()" aria-label="Close">✕</button>
+      <div id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== ORDER SUCCESS MODAL ===== -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="modal-box success-box">
+      <div class="success-icon">✅</div>
+      <h2>Order Placed!</h2>
+      <p>Your order has been confirmed. We'll ship it soon!</p>
+      <button class="btn btn-primary" onclick="closeSuccessModal()">Continue Shopping</button>
+      <button class="btn btn-ghost mt-sm" onclick="closeSuccessModal(); showPage('orders')">View Orders</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⚡</span><strong>TechNova</strong>
+        <p>Elevating everyday tech since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#" onclick="filterProducts('audio', document.querySelector('[data-cat=audio]'))">Audio</a>
+        <a href="#" onclick="filterProducts('wearables', document.querySelector('[data-cat=wearables]'))">Wearables</a>
+        <a href="#" onclick="filterProducts('gaming', document.querySelector('[data-cat=gaming]'))">Gaming</a>
+      </div>
+      <div class="footer-links">
+        <h4>Account</h4>
+        <a href="#" onclick="showPage('orders')">My Orders</a>
+        <a href="#" onclick="openAuthModal('login')">Login</a>
+        <a href="#" onclick="openAuthModal('register')">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 TechNova. All rights reserved.</div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
